@@ -1,0 +1,691 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Descargá MiCantina</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800;900&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: identidad de MiCantina. Barra con logo, hero azul noche animado, cinta de comidas, demo interactiva de pedido, instalación con celular simulado, proyecto, compartir */
+:root {
+  --night: #0d1326;
+  --night-2: #1b2547;
+  --on-night: #f4f5fa;
+  --on-night-muted: #b4bbd3;
+  --bg: #f3f4f7;
+  --surface: #ffffff;
+  --surface-2: #f7f8fb;
+  --fg: #111827;
+  --muted: #555e74;
+  --line: #e1e4ec;
+  --red: #dc2a1f;
+  --red-deep: #9c1a12;
+  --yellow: #fbbf24;
+  --yellow-soft: #fff4d6;
+  --ink-on-yellow: #1a1300;
+  --green: #16a34a;
+  --display: "Rubik", "Arial Black", system-ui, sans-serif;
+  --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0f1e; --surface: #151c33; --surface-2: #1b2340; --fg: #eef0f7; --muted: #a2aac2; --line: #263051;
+    --yellow-soft: #2b2512; --night: #070b17; --night-2: #16204a; --green: #34d399;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a0f1e; --surface: #151c33; --surface-2: #1b2340; --fg: #eef0f7; --muted: #a2aac2; --line: #263051;
+  --yellow-soft: #2b2512; --night: #070b17; --night-2: #16204a; --green: #34d399;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.55; overflow-x: hidden; }
+.in {
+  max-width: 1000px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+button { font-family: inherit; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+/* Barra superior */
+.top { background: #ffffff; border-bottom: 1px solid #e6e8ee; position: relative; z-index: 2; }
+.top .in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 10px; }
+.top img { height: 52px; width: auto; display: block; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+.top img:hover { transform: rotate(-4deg) scale(1.06); }
+.school { font-family: var(--display); font-weight: 800; font-size: 14px; letter-spacing: .1em; color: #111827; border: 2px solid #111827; border-radius: 999px; padding: 4px 12px; }
+
+/* Hero */
+.hero { background: radial-gradient(120% 140% at 85% 10%, var(--night-2), var(--night) 60%); color: var(--on-night); position: relative; overflow: hidden; }
+.blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .35; pointer-events: none; }
+.blob.b1 { width: 360px; height: 360px; background: var(--red); top: -120px; left: -100px; animation: drift 14s ease-in-out infinite alternate; }
+.blob.b2 { width: 300px; height: 300px; background: var(--yellow); bottom: -140px; right: 10%; opacity: .22; animation: drift 18s ease-in-out infinite alternate-reverse; }
+@keyframes drift { to { transform: translate(80px, 50px) scale(1.15); } }
+.hero .in { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 44px; align-items: center; padding-block: 56px 72px; }
+.hero-copy { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.rise { animation: rise .7s cubic-bezier(.2,.8,.2,1) backwards; }
+.d1 { animation-delay: .05s; } .d2 { animation-delay: .15s; } .d3 { animation-delay: .3s; } .d4 { animation-delay: .45s; } .d5 { animation-delay: .6s; }
+@keyframes rise { from { transform: translateY(26px); opacity: 0; } }
+.pill {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid color-mix(in srgb, var(--yellow) 55%, transparent);
+  background: color-mix(in srgb, var(--yellow) 12%, transparent);
+  color: var(--yellow); font-weight: 800; font-size: 14px; border-radius: 999px; padding: 6px 14px;
+}
+.pill svg { width: 16px; height: 16px; fill: #3ddc84; animation: wave 2.4s ease-in-out infinite; transform-origin: 50% 80%; }
+@keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-14deg); } 80% { transform: rotate(10deg); } 90% { transform: rotate(-6deg); } }
+h1 { font-weight: 900; font-size: clamp(40px, 7.5vw, 68px); line-height: 1; letter-spacing: -0.02em; }
+h1 .y { color: var(--yellow); display: block; }
+.swap { display: inline-block; position: relative; }
+.swap b { font-weight: 900; display: inline-block; animation: flip .5s cubic-bezier(.2,.8,.2,1); }
+@keyframes flip { from { transform: translateY(60%) rotateX(-60deg); opacity: 0; } }
+.lead { margin: 0; color: var(--on-night-muted); font-size: 18px; max-width: 46ch; }
+.cta {
+  align-self: flex-start; position: relative;
+  display: inline-flex; align-items: center; gap: 12px;
+  background: var(--red); color: #fff; text-decoration: none;
+  font-family: var(--display); font-weight: 800; font-size: 21px;
+  padding: 18px 28px; border-radius: 14px;
+  box-shadow: 0 6px 0 var(--red-deep), 0 0 0 0 color-mix(in srgb, var(--red) 60%, transparent);
+  transition: transform .12s ease, box-shadow .12s ease;
+  animation: rise .7s cubic-bezier(.2,.8,.2,1) .45s backwards, pulse 2.6s ease-out 1.6s infinite;
+}
+@keyframes pulse { 0% { box-shadow: 0 6px 0 var(--red-deep), 0 0 0 0 color-mix(in srgb, var(--red) 55%, transparent); } 70%, 100% { box-shadow: 0 6px 0 var(--red-deep), 0 0 0 18px transparent; } }
+.cta:hover { transform: translateY(2px); }
+.cta:active { transform: translateY(6px); box-shadow: 0 0 0 transparent; }
+.cta svg { width: 26px; height: 26px; fill: currentColor; flex: none; }
+.cta:hover svg { animation: bounce .6s ease infinite alternate; }
+@keyframes bounce { to { transform: translateY(4px); } }
+.meta { display: flex; flex-wrap: wrap; gap: 18px 32px; margin: 8px 0 0; padding: 22px 0 0; list-style: none; border-top: 1px solid rgba(255,255,255,.12); }
+.meta b { display: block; font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--on-night); line-height: 1.1; }
+.meta span { font-size: 14px; color: var(--on-night-muted); }
+
+.shot { min-width: 0; position: relative; margin: 0; perspective: 1000px; animation: rise .9s cubic-bezier(.2,.8,.2,1) .25s backwards; }
+.tilt { transition: transform .25s ease-out; transform-style: preserve-3d; will-change: transform; }
+.frame { border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); background: #fff; }
+.frame .bar { height: 26px; background: #e8eaf0; display: flex; align-items: center; gap: 6px; padding-left: 10px; }
+.frame .bar i { width: 9px; height: 9px; border-radius: 50%; background: #c3c7d2; display: block; }
+.frame .bar i:first-child { background: #ff5f57; } .frame .bar i:nth-child(2) { background: #febc2e; } .frame .bar i:nth-child(3) { background: #28c840; }
+.frame img { display: block; width: 100%; height: auto; }
+.float {
+  position: absolute; display: flex; align-items: center; gap: 8px;
+  background: #fffaf0; color: #111827; font-weight: 800; font-size: 14px;
+  padding: 9px 14px; border-radius: 12px; box-shadow: 0 12px 30px -10px rgba(0,0,0,.5);
+  animation: bob 4s ease-in-out infinite; transform: translateZ(40px); white-space: nowrap;
+}
+.float span { font-size: 18px; line-height: 1; }
+.f1 { top: -16px; right: -10px; }
+.f2 { bottom: 34%; left: -22px; animation-delay: -1.3s; background: #ecfaf3; }
+.f3 { bottom: -18px; right: 14%; animation-delay: -2.6s; }
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+.shot figcaption { margin-top: 26px; font-size: 13px; color: var(--on-night-muted); text-align: center; }
+
+/* Cinta */
+.ribbon { background: var(--yellow); color: var(--ink-on-yellow); overflow: hidden; transform: rotate(-1.2deg); margin-top: -14px; position: relative; z-index: 1; border-block: 3px solid var(--night); }
+.track { display: flex; width: max-content; animation: scroll 28s linear infinite; }
+.track span { font-family: var(--display); font-weight: 900; font-size: 20px; padding: 10px 18px; white-space: nowrap; display: flex; align-items: center; gap: 18px; }
+.track span::after { content: "✦"; color: var(--red); }
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+/* Cuerpo */
+main .in { display: flex; flex-direction: column; gap: 72px; padding-block: 64px 72px; }
+section { display: flex; flex-direction: column; gap: 20px; }
+h2 { font-weight: 800; font-size: clamp(26px, 4.5vw, 36px); line-height: 1.1; }
+h2 em { font-style: normal; color: var(--red); }
+.sub { margin: -8px 0 0; color: var(--muted); max-width: 60ch; }
+.reveal { transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.reveal.below { transform: translateY(36px); }
+
+/* Demo */
+.demo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; min-width: 0; }
+.panel-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.panel-h h3 { font-size: 19px; font-weight: 800; }
+.tag { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+.cats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.cat { border: 1.5px solid var(--line); background: transparent; color: var(--fg); font-weight: 800; font-size: 14px; border-radius: 999px; padding: 6px 14px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.cat[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.item { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px; border-radius: 14px; background: var(--surface-2); transition: transform .2s; animation: pop .35s cubic-bezier(.3,1.5,.5,1) backwards; }
+@keyframes pop { from { transform: scale(.94); opacity: 0; } }
+.item .emo { width: 44px; height: 44px; border-radius: 12px; background: var(--yellow-soft); display: grid; place-items: center; font-size: 24px; }
+.item .nm { font-weight: 800; line-height: 1.2; }
+.item .st { font-size: 13px; color: var(--muted); }
+.item .st.low { color: var(--red); font-weight: 800; }
+.item .pr { font-variant-numeric: tabular-nums; }
+.add { width: 40px; height: 40px; border-radius: 12px; border: 0; background: var(--red); color: #fff; font-size: 24px; font-weight: 900; cursor: pointer; display: grid; place-items: center; transition: transform .15s; }
+.add:hover { transform: scale(1.08); }
+.add:active { transform: scale(.9); }
+.add:disabled { background: var(--line); color: var(--muted); cursor: not-allowed; transform: none; }
+
+.ticket { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); }
+.lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; min-height: 64px; }
+.lines li { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; animation: slide .3s ease backwards; }
+.lines li span:last-child { font-variant-numeric: tabular-nums; }
+.lines .qty { display: inline-grid; place-items: center; min-width: 26px; height: 22px; border-radius: 6px; background: var(--yellow); color: var(--ink-on-yellow); font-size: 13px; margin-right: 6px; }
+@keyframes slide { from { transform: translateX(16px); opacity: 0; } }
+.empty { color: var(--muted); font-size: 15px; margin: 0; }
+.total { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px dashed var(--line); margin-top: 14px; padding-top: 12px; font-family: var(--display); font-weight: 900; font-size: 24px; font-variant-numeric: tabular-nums; }
+.total small { font-family: var(--body); font-size: 14px; color: var(--muted); font-weight: 700; }
+.row { display: flex; gap: 8px; margin-top: 14px; }
+.confirm { flex: 1; border: 0; border-radius: 12px; background: var(--yellow); color: var(--ink-on-yellow); font-weight: 900; font-size: 16px; padding: 13px; cursor: pointer; transition: transform .15s; }
+.confirm:hover { transform: translateY(-2px); }
+.confirm:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.clear { border: 1.5px solid var(--line); border-radius: 12px; background: transparent; color: var(--muted); font-weight: 800; font-size: 14px; padding: 0 14px; cursor: pointer; }
+.done { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-block: 8px; }
+.done .check { width: 64px; height: 64px; border-radius: 50%; background: var(--green); display: grid; place-items: center; animation: popin .5s cubic-bezier(.3,1.8,.5,1); }
+.done .check svg { width: 34px; height: 34px; fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .5s .25s ease forwards; }
+@keyframes popin { from { transform: scale(0); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.done .num { font-family: var(--display); font-weight: 900; font-size: 34px; letter-spacing: .02em; }
+.done p { margin: 0; color: var(--muted); font-size: 15px; }
+
+.admin { margin-top: 14px; background: var(--night); color: var(--on-night); border-radius: 18px; padding: 16px 18px; }
+.admin h3 { font-size: 15px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--yellow); margin-bottom: 10px; }
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.kpis div { background: rgba(255,255,255,.06); border-radius: 12px; padding: 10px 12px; }
+.kpis b { display: block; font-family: var(--display); font-weight: 900; font-size: 24px; font-variant-numeric: tabular-nums; transition: color .3s; }
+.kpis b.flash { color: var(--yellow); }
+.kpis span { font-size: 13px; color: var(--on-night-muted); }
+.alert { margin: 10px 0 0; font-size: 14px; color: var(--on-night-muted); min-height: 1.4em; }
+.alert b { color: #ff8a80; }
+.fine { font-size: 13px; color: var(--muted); margin: 0; }
+
+/* Instalación */
+.install { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; align-items: center; }
+.note { background: var(--yellow-soft); border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; font-size: 15px; }
+.note .ico { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--yellow); color: var(--ink-on-yellow); display: grid; place-items: center; font-family: var(--display); font-weight: 900; }
+.note p { margin: 0; color: var(--muted); }
+.note div { min-width: 0; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.step { width: 100%; text-align: left; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px; cursor: pointer; color: var(--fg); transition: border-color .2s, transform .2s, box-shadow .2s; position: relative; overflow: hidden; }
+.step:hover { transform: translateX(4px); }
+.step .n { width: 40px; height: 40px; border-radius: 50%; background: var(--surface-2); border: 2px solid var(--line); display: grid; place-items: center; font-family: var(--display); font-weight: 900; transition: background .2s, color .2s, border-color .2s; }
+.step h3 { font-size: 17px; font-weight: 800; }
+.step p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+.step[aria-selected="true"] { border-color: var(--red); box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--red) 70%, transparent); }
+.step[aria-selected="true"] .n { background: var(--red); border-color: var(--red); color: #fff; }
+.step .prog { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--red); width: 0; }
+.step[aria-selected="true"].auto .prog { animation: prog 4.5s linear forwards; }
+@keyframes prog { to { width: 100%; } }
+.chip { display: inline-block; font-size: 13.5px; font-weight: 800; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; color: var(--fg); }
+
+.phone { width: 260px; max-width: 100%; aspect-ratio: 9 / 18.5; margin: 0 auto; background: #0b0f1c; border-radius: 38px; padding: 12px; box-shadow: 0 30px 60px -25px rgba(0,0,0,.55), inset 0 0 0 2px #2a3150; position: relative; }
+.phone::before { content: ""; position: absolute; top: 20px; left: 50%; width: 70px; height: 18px; margin-left: -35px; background: #0b0f1c; border-radius: 10px; z-index: 3; }
+.screen { width: 100%; height: 100%; border-radius: 28px; overflow: hidden; background: #f2f3f7; position: relative; color: #111827; font-size: 13px; }
+.scene { position: absolute; inset: 0; padding: 50px 16px 16px; display: flex; flex-direction: column; gap: 10px; opacity: 0; transform: scale(.96); transition: opacity .35s, transform .35s; pointer-events: none; }
+.scene.on { opacity: 1; transform: none; }
+.mf-bar { background: #1268c7; color: #fff; font-weight: 800; border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+.mf-file { background: #fff; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+.mf-file b { font-size: 14px; }
+.mf-file span { color: #6b7280; font-size: 12px; }
+.mf-dl { background: #1a7cf0; color: #fff; text-align: center; font-weight: 900; border-radius: 8px; padding: 12px; font-size: 15px; animation: tap 1.6s ease-in-out infinite; }
+@keyframes tap { 0%, 100% { transform: scale(1); } 50% { transform: scale(.94); box-shadow: 0 0 0 8px rgba(26,124,240,.25); } }
+.ad { margin-top: auto; border: 1px dashed #c3c7d2; border-radius: 8px; color: #9ca3af; text-align: center; padding: 14px; font-size: 11px; }
+.notif { background: #fff; border-radius: 14px; padding: 12px; display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: center; box-shadow: 0 8px 20px -10px rgba(0,0,0,.3); animation: dropin .6s cubic-bezier(.3,1.5,.5,1) backwards .2s; }
+@keyframes dropin { from { transform: translateY(-40px); opacity: 0; } }
+.notif i { width: 30px; height: 30px; border-radius: 8px; background: #3ddc84; display: block; }
+.notif b { display: block; font-size: 12.5px; }
+.notif span { font-size: 11.5px; color: #6b7280; }
+.dim { position: absolute; inset: 0; background: rgba(15,20,35,.45); }
+.dialog { position: absolute; left: 14px; right: 14px; bottom: 18px; background: #fff; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; animation: sheet .5s cubic-bezier(.2,.8,.2,1) backwards .15s; }
+@keyframes sheet { from { transform: translateY(110%); } }
+.dialog b { font-size: 14px; }
+.dialog p { margin: 0; color: #4b5563; font-size: 12px; }
+.dialog .acts { display: flex; justify-content: flex-end; gap: 14px; font-weight: 900; color: #1a7cf0; font-size: 13px; }
+.toggle { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 12px; padding: 12px; font-weight: 800; font-size: 12.5px; gap: 8px; }
+.sw { width: 40px; height: 22px; border-radius: 999px; background: #c3c7d2; position: relative; flex: none; }
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .3s; }
+.scene.on .sw { animation: swon .01s 1s forwards; }
+.scene.on .sw::after { animation: knob .3s 1s forwards; }
+@keyframes swon { to { background: #1a7cf0; } }
+@keyframes knob { to { left: 21px; } }
+.home { background: linear-gradient(160deg, #1b2547, #0d1326); }
+.grid-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 8px; margin-top: 20px; }
+.grid-apps i { aspect-ratio: 1; border-radius: 12px; background: rgba(255,255,255,.12); display: block; }
+.newapp { grid-column: 2 / span 2; justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 8px; color: #fff; font-weight: 800; font-size: 12px; }
+.newapp div { width: 64px; height: 64px; border-radius: 16px; background: #fff; display: grid; place-items: center; overflow: hidden; animation: popin .6s cubic-bezier(.3,1.8,.5,1) backwards .4s; box-shadow: 0 0 0 0 rgba(251,191,36,.6); }
+.scene.on .newapp div { animation: popin .6s cubic-bezier(.3,1.8,.5,1) backwards .4s, glow 1.8s ease-out 1s infinite; }
+@keyframes glow { 70%, 100% { box-shadow: 0 0 0 14px rgba(251,191,36,0); } 0% { box-shadow: 0 0 0 0 rgba(251,191,36,.6); } }
+.newapp img { width: 58px; height: auto; }
+.phone-nav { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+.phone-nav button { border: 1.5px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 10px; font-weight: 800; padding: 8px 14px; cursor: pointer; }
+
+/* Proyecto */
+.story { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; position: relative; margin: 0; }
+.story::before { content: ""; position: absolute; top: 19px; left: 20px; right: 20px; height: 3px; background: var(--line); }
+.story .bar-fill { position: absolute; top: 19px; left: 20px; height: 3px; background: var(--red); width: 0; transition: width .5s cubic-bezier(.2,.8,.2,1); }
+.stage { position: relative; display: flex; flex-direction: column; gap: 10px; padding-right: 14px; background: none; border: 0; text-align: left; cursor: pointer; color: var(--fg); padding-left: 0; }
+.stage .dot { width: 41px; height: 41px; border-radius: 50%; background: var(--surface); border: 3px solid var(--line); display: grid; place-items: center; font-size: 18px; transition: border-color .3s, background .3s, transform .3s; position: relative; z-index: 1; }
+.stage b { font-family: var(--display); font-weight: 800; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); transition: color .3s; }
+.stage[aria-selected="true"] .dot { border-color: var(--red); background: var(--yellow-soft); transform: scale(1.12); }
+.stage[aria-selected="true"] b { color: var(--red); }
+.story-text { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; min-height: 130px; }
+.story-text p { margin: 0; font-size: 18px; max-width: 64ch; animation: rise .45s cubic-bezier(.2,.8,.2,1); }
+.why { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(20px, 3.4vw, 28px); line-height: 1.25; max-width: 30ch; text-wrap: balance; }
+.why mark { background: linear-gradient(var(--yellow), var(--yellow)) no-repeat 0 100% / 0% 100%; color: inherit; padding: 0 .12em; border-radius: 4px; transition: background-size 1s cubic-bezier(.2,.8,.2,1) .2s; }
+.why.lit mark { background-size: 100% 100%; color: var(--ink-on-yellow); }
+
+/* Compartir */
+.share { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: center; background: var(--night); color: var(--on-night); border-radius: 22px; padding: 24px; position: relative; overflow: hidden; }
+.share > div { min-width: 0; display: flex; flex-direction: column; gap: 10px; position: relative; }
+.share h2 { font-size: 26px; }
+.share p { margin: 0; color: var(--on-night-muted); font-size: 15.5px; }
+#qr { background: #fff; padding: 10px; border-radius: 14px; width: 150px; height: 150px; position: relative; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+#qr:hover { transform: rotate(-3deg) scale(1.05); }
+#qr img, #qr canvas { width: 130px !important; height: 130px !important; display: block; }
+.copy { align-self: flex-start; font: 800 15px var(--body); background: var(--yellow); color: var(--ink-on-yellow); border: 0; border-radius: 10px; padding: 10px 16px; cursor: pointer; transition: transform .15s; }
+.copy:hover { transform: translateY(-2px); }
+#link { font-size: 13px; color: var(--on-night-muted); word-break: break-all; }
+
+/* FAQ */
+.faq { gap: 0; }
+.faq h2 { margin-bottom: 14px; }
+details { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 800; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; padding-block: 14px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--display); font-weight: 900; font-size: 22px; color: var(--red); transition: transform .3s; flex: none; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { margin: 0 0 14px; color: var(--muted); font-size: 15.5px; animation: rise .35s ease; }
+
+footer { border-top: 1px solid var(--line); }
+footer .in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-block: 22px; font-size: 14px; color: var(--muted); }
+footer b { color: var(--fg); }
+
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+.toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); transform: translate(-50%, 140%); background: var(--night); color: var(--on-night); border: 1px solid rgba(255,255,255,.15); border-radius: 14px; padding: 12px 18px; font-weight: 800; font-size: 15px; z-index: 60; transition: transform .4s cubic-bezier(.3,1.4,.5,1); max-width: calc(100% - 32px); text-align: center; }
+.toast.show { transform: translate(-50%, 0); }
+
+@media (max-width: 860px) {
+  .hero .in { grid-template-columns: 1fr; padding-block: 40px 60px; }
+  .demo { grid-template-columns: 1fr; }
+  .ticket { position: static; }
+  .install { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .cta { align-self: stretch; justify-content: center; }
+  .story { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stage { padding-right: 4px; }
+  .stage b { font-size: 10.5px; letter-spacing: .04em; }
+  .share { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .share > div { align-items: center; }
+  .copy { align-self: center; }
+  .top img { height: 42px; }
+  .f2 { left: -6px; }
+  .f1 { right: -4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .reveal.below { transform: none; }
+}
+</style>
+
+<header class="top">
+  <div class="in">
+    <img src="logo.png" alt="MiCantina" width="280" height="144">
+    <span class="school">ISAE</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="in">
+    <div class="hero-copy">
+      <span class="pill rise d1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 10-.87-.5l-1.86 3.22A11.4 11.4 0 0012 8c-1.7 0-3.3.37-4.71 1.02L5.43 5.8a.5.5 0 10-.87.5L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+        Disponible para Android
+      </span>
+      <h1 class="rise d2">Tu <span class="swap" id="swap"><b>sándwich</b></span> del ISAE, <span class="y">sin filas.</span></h1>
+      <p class="lead rise d3">Con MiCantina mirás el menú del día, hacés tu pedido desde el celular y lo retirás en el recreo. Además, la cantina lleva el control de productos, stock y ventas.</p>
+      <a class="cta" id="cta" href="https://www.mediafire.com/file/e1a4hguxqgl9ild/app-release.apk/file" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.41L11 13.17V3zM5 19h14v2H5z"/></svg>
+        Descargar MiCantina
+      </a>
+      <ul class="meta rise d5">
+        <li><b>Gratis</b><span>Para todo el ISAE</span></li>
+        <li><b>Android</b><span>Archivo .apk</span></li>
+        <li><b>1 minuto</b><span>Para instalarla</span></li>
+      </ul>
+    </div>
+    <figure class="shot" id="shot">
+      <div class="tilt" id="tilt">
+        <div class="frame">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="captura.jpg" alt="Pantalla de inicio de MiCantina con el mensaje Comida rica, siempre fresca y los botones Ver menú completo y Crear cuenta gratis" width="1200" height="508">
+        </div>
+        <div class="float f1" aria-hidden="true"><span>🥪</span>Sándwiches frescos</div>
+        <div class="float f2" aria-hidden="true"><span>🍏</span>Frutas naturales</div>
+        <div class="float f3" aria-hidden="true"><span>🥟</span>Empanadas del día</div>
+      </div>
+      <figcaption>Pantalla de inicio de MiCantina</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="ribbon" aria-hidden="true">
+  <div class="track">
+    <span>Sándwiches</span><span>Empanadas</span><span>Frutas</span><span>Jugos</span><span>Alfajores</span><span>Desayunos</span><span>Sin filas</span><span>ISAE</span>
+    <span>Sándwiches</span><span>Empanadas</span><span>Frutas</span><span>Jugos</span><span>Alfajores</span><span>Desayunos</span><span>Sin filas</span><span>ISAE</span>
+  </div>
+</div>
+
+<main>
+  <div class="in">
+
+    <section class="reveal" aria-labelledby="demo-h">
+      <h2 id="demo-h">Probá cómo <em>funciona</em></h2>
+      <p class="sub">Armá un pedido acá mismo. Mirá cómo baja el stock y cómo la cantina registra la venta al instante.</p>
+      <div class="demo">
+        <div class="panel">
+          <div class="panel-h"><h3>Menú de hoy</h3><span class="tag">Ejemplo</span></div>
+          <div class="cats" role="group" aria-label="Categorías">
+            <button class="cat" type="button" id="cat-todo" data-cat="todo" aria-pressed="true">Todo</button>
+            <button class="cat" type="button" id="cat-comida" data-cat="comida" aria-pressed="false">Comida</button>
+            <button class="cat" type="button" id="cat-desayuno" data-cat="desayuno" aria-pressed="false">Desayuno</button>
+            <button class="cat" type="button" id="cat-bebida" data-cat="bebida" aria-pressed="false">Bebidas</button>
+          </div>
+          <ul class="items" id="items"></ul>
+        </div>
+        <div>
+          <div class="ticket" id="ticket" aria-live="polite"></div>
+          <div class="admin">
+            <h3>Panel de la cantina</h3>
+            <div class="kpis">
+              <div><b id="k-ventas">0</b><span>Ventas de hoy</span></div>
+              <div><b id="k-caja">$0</b><span>Recaudado</span></div>
+            </div>
+            <p class="alert" id="alert">Todo el stock está en orden.</p>
+          </div>
+        </div>
+      </div>
+      <p class="fine">Productos y precios de ejemplo para mostrar cómo funciona. En la app vas a ver el menú real de la cantina.</p>
+    </section>
+
+    <section class="reveal" aria-labelledby="steps-h">
+      <h2 id="steps-h">Instalala en 4 pasos</h2>
+      <div class="install">
+        <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+          <div class="note" role="note">
+            <span class="ico" aria-hidden="true">!</span>
+            <div><p>El botón te lleva a <b>MediaFire</b>. Si se abre una pestaña con publicidad, cerrala y volvé.</p></div>
+          </div>
+          <ol class="steps" role="tablist" aria-label="Pasos de instalación">
+            <li><button class="step" type="button" role="tab" id="step-0" data-i="0" aria-selected="true"><span class="n">1</span><span><h3>Descargá</h3><p>Tocá <span class="chip">Descargar MiCantina</span> y después el botón azul <span class="chip">DOWNLOAD</span>.</p></span><i class="prog"></i></button></li>
+            <li><button class="step" type="button" role="tab" id="step-1" data-i="1" aria-selected="false"><span class="n">2</span><span><h3>Abrí el archivo</h3><p>Tocá <span class="chip">app-release.apk</span> en las notificaciones o en <b>Descargas</b>.</p></span><i class="prog"></i></button></li>
+            <li><button class="step" type="button" role="tab" id="step-2" data-i="2" aria-selected="false"><span class="n">3</span><span><h3>Dale permiso</h3><p>Si te avisa de "apps desconocidas", tocá <span class="chip">Configuración</span> y activá <span class="chip">Permitir de esta fuente</span>.</p></span><i class="prog"></i></button></li>
+            <li><button class="step" type="button" role="tab" id="step-3" data-i="3" aria-selected="false"><span class="n">4</span><span><h3>Instalá y listo</h3><p>Tocá <span class="chip">Instalar</span>. Si aparece Play Protect: <span class="chip">Más detalles</span> → <span class="chip">Instalar de todas formas</span>.</p></span><i class="prog"></i></button></li>
+          </ol>
+        </div>
+        <div>
+          <div class="phone" aria-hidden="true">
+            <div class="screen">
+              <div class="scene on" data-s="0">
+                <div class="mf-bar">MediaFire</div>
+                <div class="mf-file"><b>app-release.apk</b><span>Android app · listo para descargar</span></div>
+                <div class="mf-dl">DOWNLOAD</div>
+                <div class="ad">publicidad (no la toques)</div>
+              </div>
+              <div class="scene" data-s="1">
+                <div class="notif"><i></i><div><b>app-release.apk</b><span>Descarga completa · Tocá para abrir</span></div></div>
+              </div>
+              <div class="scene" data-s="2">
+                <div class="toggle">Permitir de esta fuente <span class="sw"></span></div>
+                <div class="dim" style="opacity:0"></div>
+                <div class="dialog"><b>Instalar apps desconocidas</b><p>Por tu seguridad, tu teléfono no puede instalar apps de esta fuente.</p><div class="acts"><span style="color:#6b7280">Cancelar</span><span>Configuración</span></div></div>
+              </div>
+              <div class="scene home" data-s="3">
+                <div class="grid-apps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="newapp"><div><img src="logo.png" alt=""></div>MiCantina</div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-nav">
+            <button type="button" id="prev">← Anterior</button>
+            <button type="button" id="next">Siguiente →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal" aria-labelledby="about-h">
+      <h2 id="about-h">Cómo nació <em>MiCantina</em></h2>
+      <div class="story" role="tablist" aria-label="Etapas del proyecto">
+        <i class="bar-fill" id="bar-fill"></i>
+        <button class="stage" type="button" role="tab" id="stage-0" data-i="0" aria-selected="true"><span class="dot">⏳</span><b>El problema</b></button>
+        <button class="stage" type="button" role="tab" id="stage-1" data-i="1" aria-selected="false"><span class="dot">💡</span><b>La idea</b></button>
+        <button class="stage" type="button" role="tab" id="stage-2" data-i="2" aria-selected="false"><span class="dot">🔎</span><b>Investigación</b></button>
+        <button class="stage" type="button" role="tab" id="stage-3" data-i="3" aria-selected="false"><span class="dot">✅</span><b>Resultado</b></button>
+      </div>
+      <div class="story-text" id="story-text" aria-live="polite"></div>
+      <p class="why" id="why">Queremos mostrar cómo la <mark>tecnología</mark> puede mejorar y facilitar la administración de una escuela.</p>
+    </section>
+
+    <section class="share reveal" aria-labelledby="share-h">
+      <div id="qr" aria-label="Código QR del link de descarga"></div>
+      <div>
+        <h2 id="share-h">Pasala a tus compañeros</h2>
+        <p>Escaneá el QR con la cámara del celu o copiá el link para mandarlo por WhatsApp.</p>
+        <button class="copy" id="copy" type="button">Copiar link</button>
+        <span id="link">https://www.mediafire.com/file/e1a4hguxqgl9ild/app-release.apk/file</span>
+      </div>
+    </section>
+
+    <section class="faq reveal" aria-labelledby="faq-h">
+      <h2 id="faq-h">Preguntas frecuentes</h2>
+      <details><summary>¿Funciona en iPhone?</summary><p>No. El archivo .apk es solo para Android. En iPhone no se puede instalar.</p></details>
+      <details><summary>¿Por qué el celular dice que puede ser peligrosa?</summary><p>Android muestra ese aviso con cualquier app que no viene de Google Play. Es normal en apps de proyectos escolares que todavía no están publicadas en la tienda.</p></details>
+      <details><summary>No encuentro el archivo descargado</summary><p>Abrí la app <b>Archivos</b> (o <b>Mis archivos</b>) y entrá a <b>Descargas</b>. También lo podés abrir desde el menú de descargas de Chrome.</p></details>
+      <details><summary>¿Cuesta algo?</summary><p>No, descargar e instalar MiCantina es gratis.</p></details>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <span><b>MiCantina</b> · Proyecto escolar del ISAE</span>
+    <span>Sistema de gestión para la cantina</span>
+  </div>
+</footer>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const LINK = "https://www.mediafire.com/file/e1a4hguxqgl9ild/app-release.apk/file";
+  const money = n => "$" + n.toLocaleString("es-AR");
+
+  /* Toast */
+  const toastEl = $("#toast"); let tt;
+  const toast = msg => { toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove("show"), 2600); };
+
+  /* Palabra que cambia en el título */
+  const words = ["sándwich", "desayuno", "alfajor", "jugo", "almuerzo"];
+  let wi = 0;
+  if (!reduce) setInterval(() => { wi = (wi + 1) % words.length; $("#swap").innerHTML = "<b>" + words[wi] + "</b>"; }, 2200);
+
+  /* Inclinación 3D de la captura */
+  const shot = $("#shot"), tilt = $("#tilt");
+  if (!reduce && matchMedia("(hover: hover)").matches) {
+    shot.addEventListener("pointermove", e => {
+      const r = shot.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      tilt.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 10}deg)`;
+    });
+    shot.addEventListener("pointerleave", () => tilt.style.transform = "");
+  }
+
+  /* Confeti */
+  const cv = $("#confetti"), cx = cv.getContext("2d"); let parts = [], raf = 0;
+  const colors = ["#dc2a1f", "#fbbf24", "#ffffff", "#3ddc84", "#1a7cf0"];
+  function burst(x, y, n = 120) {
+    if (reduce) return;
+    cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
+    cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, s = 4 + Math.random() * 9;
+      parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 6, r: Math.random() * 6.28, vr: (Math.random() - .5) * .4, w: 6 + Math.random() * 6, h: 4 + Math.random() * 4, c: colors[i % colors.length], life: 0 });
+    }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  function tick() {
+    cx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(p => p.life < 140 && p.y < innerHeight + 40);
+    for (const p of parts) {
+      p.life++; p.vy += .28; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.globalAlpha = Math.max(0, 1 - p.life / 140);
+      cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore();
+    }
+    raf = parts.length ? requestAnimationFrame(tick) : 0;
+    if (!raf) cx.clearRect(0, 0, innerWidth, innerHeight);
+  }
+  $("#cta").addEventListener("click", e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2);
+    toast("¡Se abrió MediaFire! Tocá el botón azul DOWNLOAD");
+  });
+
+  /* Aparición al hacer scroll (desde un estado visible) */
+  const io = "IntersectionObserver" in window && !reduce ? new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.remove("below"); io.unobserve(en.target); }
+  }), { threshold: .12 }) : null;
+  if (io) $$(".reveal").forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("below"); io.observe(el); } });
+
+  /* Demo de pedido */
+  const products = [
+    { id: "miga", n: "Sándwich de miga", e: "🥪", p: 1500, s: 8, c: "comida" },
+    { id: "emp", n: "Empanada de carne", e: "🥟", p: 1200, s: 5, c: "comida" },
+    { id: "fruta", n: "Ensalada de frutas", e: "🍓", p: 1300, s: 4, c: "comida" },
+    { id: "medialuna", n: "Medialunas x2", e: "🥐", p: 1000, s: 10, c: "desayuno" },
+    { id: "cafe", n: "Café con leche", e: "☕", p: 1100, s: 12, c: "desayuno" },
+    { id: "alfajor", n: "Alfajor", e: "🍫", p: 900, s: 3, c: "desayuno" },
+    { id: "agua", n: "Agua 500 ml", e: "💧", p: 800, s: 15, c: "bebida" },
+    { id: "jugo", n: "Jugo de naranja", e: "🍊", p: 1000, s: 6, c: "bebida" },
+  ];
+  let cat = "todo", cart = {}, ventas = 0, caja = 0, orderNo = 41, lastOrder = null;
+  const inCart = id => cart[id] || 0;
+
+  function renderItems() {
+    const list = products.filter(p => cat === "todo" || p.c === cat);
+    $("#items").innerHTML = list.map((p, i) => {
+      const left = p.s - inCart(p.id);
+      return `<li class="item" style="animation-delay:${i * 40}ms">
+        <span class="emo" aria-hidden="true">${p.e}</span>
+        <span style="min-width:0"><span class="nm">${p.n}</span><br><span class="st ${left <= 2 ? "low" : ""}">${left === 0 ? "Sin stock" : "Quedan " + left}</span> · <span class="pr">${money(p.p)}</span></span>
+        <button class="add" type="button" id="add-${p.id}" data-id="${p.id}" aria-label="Agregar ${p.n}" ${left === 0 ? "disabled" : ""}>+</button>
+      </li>`;
+    }).join("");
+  }
+  function renderTicket() {
+    const t = $("#ticket");
+    if (lastOrder) {
+      t.innerHTML = `<div class="done"><span class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <p>Tu pedido</p><span class="num">#${lastOrder}</span><p>Retiralo en la cantina en el próximo recreo.</p>
+        <button class="confirm" type="button" id="again" style="margin-top:8px;width:100%">Hacer otro pedido</button></div>`;
+      return;
+    }
+    const ids = Object.keys(cart).filter(k => cart[k] > 0);
+    const total = ids.reduce((a, id) => a + cart[id] * products.find(p => p.id === id).p, 0);
+    t.innerHTML = `<div class="panel-h"><h3>Tu pedido</h3><span class="tag">${ids.reduce((a, id) => a + cart[id], 0)} productos</span></div>
+      ${ids.length ? `<ul class="lines">${ids.map(id => { const p = products.find(x => x.id === id); return `<li><span><span class="qty">${cart[id]}</span>${p.n}</span><span>${money(cart[id] * p.p)}</span></li>`; }).join("")}</ul>`
+        : `<p class="empty">Tocá <b>+</b> en un producto para agregarlo.</p>`}
+      <div class="total"><small>Total</small><span>${money(total)}</span></div>
+      <div class="row"><button class="confirm" type="button" id="confirm" ${ids.length ? "" : "disabled"}>Confirmar pedido</button>${ids.length ? `<button class="clear" type="button" id="clear">Vaciar</button>` : ""}</div>`;
+  }
+  function renderAlert() {
+    const low = products.filter(p => p.s <= 2);
+    $("#alert").innerHTML = low.length ? `Reponer: <b>${low.map(p => p.n + " (" + p.s + ")").join(", ")}</b>` : "Todo el stock está en orden.";
+  }
+  function countUp(el, to, fmt) {
+    const from = +el.dataset.v || 0; el.dataset.v = to; const t0 = performance.now();
+    el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 700);
+    const step = now => { const k = Math.min(1, (now - t0) / 700); el.textContent = fmt(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+    reduce ? (el.textContent = fmt(to)) : requestAnimationFrame(step);
+  }
+  $(".cats").addEventListener("click", e => {
+    const b = e.target.closest(".cat"); if (!b) return;
+    cat = b.dataset.cat; $$(".cat").forEach(x => x.setAttribute("aria-pressed", x === b)); renderItems();
+  });
+  $("#items").addEventListener("click", e => {
+    const b = e.target.closest(".add"); if (!b || b.disabled) return;
+    if (lastOrder) lastOrder = null;
+    cart[b.dataset.id] = inCart(b.dataset.id) + 1;
+    renderItems(); renderTicket();
+    const nb = $("#add-" + b.dataset.id); if (nb && !nb.disabled) nb.focus();
+  });
+  $("#ticket").addEventListener("click", e => {
+    if (e.target.id === "clear") { cart = {}; renderItems(); renderTicket(); }
+    if (e.target.id === "again") { lastOrder = null; renderTicket(); }
+    if (e.target.id === "confirm") {
+      let total = 0;
+      for (const id in cart) { const p = products.find(x => x.id === id); p.s -= cart[id]; total += cart[id] * p.p; }
+      ventas++; caja += total; orderNo++; lastOrder = "A-" + String(orderNo).padStart(3, "0"); cart = {};
+      countUp($("#k-ventas"), ventas, n => String(n)); countUp($("#k-caja"), caja, money);
+      renderItems(); renderTicket(); renderAlert();
+      const r = $("#ticket").getBoundingClientRect(); burst(r.left + r.width / 2, r.top + 60, 70);
+      const again = $("#again"); if (again) again.focus();
+    }
+  });
+  renderItems(); renderTicket(); renderAlert();
+
+  /* Pasos de instalación */
+  const steps = $$(".step"), scenes = $$(".scene");
+  let cur = 0, auto = !reduce, timer;
+  function go(i, fromUser) {
+    cur = (i + steps.length) % steps.length;
+    steps.forEach((s, k) => { s.setAttribute("aria-selected", k === cur); s.classList.toggle("auto", auto); });
+    scenes.forEach((s, k) => {
+      const on = k === cur;
+      if (on) { s.classList.remove("on"); void s.offsetWidth; s.classList.add("on"); } else s.classList.remove("on");
+      $$(".notif, .dialog, .newapp div", s).forEach(el => { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; });
+    });
+    if (fromUser) { auto = false; steps.forEach(s => s.classList.remove("auto")); }
+    clearTimeout(timer);
+    if (auto) timer = setTimeout(() => go(cur + 1), 4500);
+  }
+  steps.forEach(s => s.addEventListener("click", () => go(+s.dataset.i, true)));
+  $("#prev").addEventListener("click", () => go(cur - 1, true));
+  $("#next").addEventListener("click", () => go(cur + 1, true));
+  go(0);
+
+  /* Historia del proyecto */
+  const story = [
+    "La cantina del ISAE tenía dificultades para organizar los productos, controlar el stock y registrar las ventas. Eso generaba demoras en la atención durante los recreos.",
+    "Desarrollar un software de gestión para la cantina que permita registrar los productos, controlar el stock, registrar las ventas y agilizar la atención.",
+    "Primero trabajamos el tema en clase desde distintas áreas y después investigamos en Internet sobre gestión de productos, sistemas de ventas, control de stock y desarrollo de software. Con eso armamos el modelo del sistema.",
+    "MiCantina: un prototipo que administra los productos, controla el stock, registra las ventas y mejora la organización y la atención de la cantina. Lo probamos y el sistema funcionó correctamente.",
+  ];
+  const stages = $$(".stage");
+  function showStage(i) {
+    stages.forEach((s, k) => s.setAttribute("aria-selected", k === i));
+    $("#story-text").innerHTML = "<p>" + story[i] + "</p>";
+    const first = stages[0].querySelector(".dot").getBoundingClientRect(), d = stages[i].querySelector(".dot").getBoundingClientRect();
+    $("#bar-fill").style.width = (d.left - first.left) + "px";
+  }
+  stages.forEach(s => s.addEventListener("click", () => showStage(+s.dataset.i)));
+  showStage(0);
+  addEventListener("resize", () => showStage(stages.findIndex(s => s.getAttribute("aria-selected") === "true")));
+
+  const why = $("#why");
+  if (io) { const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { why.classList.add("lit"); o.disconnect(); } }, { threshold: .6 }); o.observe(why); }
+  else why.classList.add("lit");
+
+  /* QR y copiar */
+  try { new QRCode($("#qr"), { text: LINK, width: 130, height: 130, colorDark: "#0d1326", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M }); }
+  catch (e) { $("#qr").hidden = true; }
+  const btn = $("#copy");
+  btn.addEventListener("click", () => {
+    const done = () => { btn.textContent = "¡Link copiado!"; toast("Link copiado. Pegalo en WhatsApp"); const r = btn.getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 40); setTimeout(() => btn.textContent = "Copiar link", 2000); };
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents($("#link")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Link seleccionado, copialo"; };
+    try { navigator.clipboard.writeText(LINK).then(done, fallback); } catch (e) { fallback(); }
+  });
+})();
+</script>
+
+</body></html>
